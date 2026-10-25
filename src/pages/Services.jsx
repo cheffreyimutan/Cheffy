@@ -2,6 +2,13 @@ import { useEffect } from 'react';
 import { Nav, Footer } from '../components/Nav';
 import { Ic, Spark } from '../components/Icons';
 import { useReveal } from '../hooks/useReveal';
+import { scrollToId } from '../data';
+
+// All of these "Send an enquiry" CTAs are plain same-page hash links to the
+// #inquire section at the bottom of this page. A plain <a href="#inquire">
+// click doesn't reliably scroll here (see ScrollManager in App.jsx — the same
+// click doesn't make React Router re-run it either), so jump there ourselves.
+const jumpToInquire = (e) => { e.preventDefault(); scrollToId('inquire'); };
 
 const GOOGLE_FORM_SRC = 'https://docs.google.com/forms/d/e/1FAIpQLSf8GRkk7XeuZQhiHKFlXJN6bAPxAitts23VBSc19F7NVSxlhw/viewform?embedded=true';
 const SITE_URL = 'https://cheffyscrystals.com';
@@ -166,6 +173,7 @@ function ServiceCard({ s, cat }) {
       </div>
       <a
         href="#inquire"
+        onClick={jumpToInquire}
         className="btn btn--gold btn--sm"
         style={{ alignSelf: 'flex-start', marginTop: 'auto', textDecoration: 'none' }}
       >
@@ -197,7 +205,7 @@ export default function Services() {
               <p style={{ fontSize: 'clamp(16px,1.5vw,19px)', color: 'var(--muted)', maxWidth: 540, marginTop: 22, lineHeight: 1.7 }}>
                 From intimate 1:1 consultations to corporate wellness keynotes — Cheffy brings modern, grounded holistic wellness to individuals, teams, and events across the Philippines.
               </p>
-              <a href="#inquire" className="btn btn--neon" style={{ marginTop: 32, display: 'inline-flex', textDecoration: 'none' }}>
+              <a href="#inquire" onClick={jumpToInquire} className="btn btn--neon" style={{ marginTop: 32, display: 'inline-flex', textDecoration: 'none' }}>
                 Send an enquiry <Ic.arrow/>
               </a>
             </div>

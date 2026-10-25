@@ -102,11 +102,10 @@
             "@type": "OfferCatalog",
             "name": "Healing Crystals Philippines",
             "itemListElement": [
-              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Amethyst Tumbled Stone", "description": "Calming crystal for stress relief and better sleep. Starting at PHP 35." } },
-              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Clear Quartz", "description": "Master healer crystal for clarity and intention. Starting at PHP 40." } },
-              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Black Tourmaline", "description": "Protection crystal for grounding and shielding negative energy. Starting at PHP 45." } },
-              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Citrine Raw", "description": "Abundance and joy crystal. Starting at PHP 40." } },
-              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Crystal Chips", "description": "Small healing crystal chips starting at PHP 20 — the most affordable crystals in the Philippines." } }
+              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Amethyst Tumbled Stone", "description": "Calming crystal for stress relief and better sleep. Starting at PHP 50." } },
+              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Clear Quartz", "description": "Master healer crystal for clarity and intention. Starting at PHP 30." } },
+              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Black Tourmaline", "description": "Protection crystal for grounding and shielding negative energy. Starting at PHP 90." } },
+              { "@type": "Offer", "availableAtOrFrom": { "@id": "https://cheffyscrystals.com/#lunarsoul-store" }, "itemOffered": { "@type": "Product", "name": "Citrine Raw", "description": "Abundance and joy crystal. Starting at PHP 300." } }
             ]
           }
         },
@@ -151,6 +150,10 @@
     </script>
   </head>
   <body>
+    <!-- Progressive-enhancement fallback: .reveal sections are hidden via CSS
+         until useReveal() adds the 'in' class. If JS never runs at all, make
+         sure that content is still visible rather than permanently blank. -->
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

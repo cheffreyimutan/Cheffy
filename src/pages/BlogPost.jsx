@@ -53,13 +53,9 @@ function SEOMeta({ b }) {
             "jobTitle": "Founder & Crystal Consultant",
             "worksFor": { "@id": `${SITE_URL}/#organization` }
           },
-          "publisher": {
-            "@type": "Organization",
-            "@id": `${SITE_URL}/#organization`,
-            "name": "Cheffy's Crystals",
-            "url": SITE_URL,
-            "logo": `${SITE_URL}/assets/logo.png`
-          },
+          // References the canonical Organization node declared in index.html
+          // instead of redeclaring it here.
+          "publisher": { "@id": `${SITE_URL}/#organization` },
           "articleSection": b.cat,
           "timeRequired": b.read,
           "inLanguage": "en-PH",

@@ -17,6 +17,19 @@ export function withUtm(url, content) {
   return u.toString();
 }
 
+// Smoothly scrolls to an in-page section and keeps the URL's hash in sync,
+// without depending on React Router to notice the change (a plain <a href="#id">
+// click on the current route doesn't reliably trigger a router re-render, so a
+// handler that calls this directly from onClick is what actually moves the
+// viewport — see Nav.jsx, Home.jsx and Services.jsx).
+export function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (window.history?.replaceState) window.history.replaceState(null, '', `#${id}`);
+  return true;
+}
+
 export const categories = ["All", "Tumbled Stones", "Raw & Rough", "Points & Towers"];
 export const intents = ["All", "Calm", "Protection", "Abundance", "Clarity", "Grounding", "Confidence", "Love"];
 

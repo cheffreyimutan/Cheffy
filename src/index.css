@@ -198,7 +198,7 @@ p { line-height: 1.65; }
     max-height: 0; overflow: hidden; z-index: 56;
     transition: max-height .28s ease;
   }
-  .nav__mobile-panel--open { max-height: 70vh; overflow-y: auto; }
+  .nav__mobile-panel--open { display: block; max-height: 70vh; overflow-y: auto; }
   .nav__mobile-links { display: flex; flex-direction: column; padding: 8px 28px 20px; }
   .nav__mobile-links .nav__link { padding: 13px 0; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,.06); }
 }
@@ -303,10 +303,15 @@ p { line-height: 1.65; }
 .blog-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .blog-card:hover .blog-card__media img { transform: scale(1.05); }
 .blog-cat {
-  position: absolute; top: 14px; left: 14px; color: #fff;
+  color: #fff;
   background: rgba(12,6,23,.55); backdrop-filter: blur(6px);
   box-shadow: inset 0 0 0 1px var(--cat-c, var(--cyan));
 }
+/* Only overlay the chip on top of the card thumbnail on the Blog LISTING page —
+   on the post detail page (BlogPost.jsx) the same .blog-cat class is reused
+   outside of .blog-card__media, where it should sit in normal document flow
+   instead of absolutely-positioning on top of the "All articles" back-link. */
+.blog-card__media .blog-cat { position: absolute; top: 14px; left: 14px; }
 .blog-cat::before { content:""; width: 7px; height: 7px; border-radius: 99px; background: var(--cat-c, var(--cyan)); }
 .blog-card__body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
 .blog-card__title { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); line-height: 1.2; letter-spacing: -.01em; }

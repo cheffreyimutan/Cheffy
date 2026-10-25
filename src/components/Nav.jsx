@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Ic, SocialGlyph, SOCIALS } from './Icons';
-import { shopeeUrl, tiktokUrl, withUtm } from '../data';
+import { shopeeUrl, tiktokUrl, withUtm, scrollToId } from '../data';
 
 function Wordmark() {
   return (
@@ -24,20 +24,45 @@ export function Nav() {
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (open) {
+      // Locking scroll removes the scrollbar, which shrinks the viewport's
+      // visible width and shifts any `position: fixed` element (like our
+      // mobile overlay/panel) left by the scrollbar's width, clipping it.
+      // Compensate by padding the body by exactly that width so nothing shifts.
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = 'hidden';
+      if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
+    } else {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    };
   }, [open]);
+
+  // These links point at sections on the homepage. A plain <a href="/#id">
+  // click doesn't reliably make React Router notice the hash changed when
+  // we're already on that route (no full navigation happens), so ScrollManager
+  // never re-runs and the page just sits still. When we're already home, jump
+  // there ourselves instead; otherwise let the normal full-page navigation
+  // happen and ScrollManager handles the scroll once we land.
+  const jumpHome = (id) => (e) => {
+    setOpen(false);
+    if (pathname === '/' && scrollToId(id)) e.preventDefault();
+  };
 
   const navLinks = (
     <>
       <a className="nav__link" href={withUtm(shopeeUrl, 'nav_shopee')} target="_blank" rel="noopener">Shopee</a>
       <a className="nav__link" href={withUtm(tiktokUrl, 'nav_tiktok')} target="_blank" rel="noopener">TikTok</a>
-      <a className="nav__link" href="/#visit-store" onClick={() => setOpen(false)}>Visit Us</a>
+      <a className="nav__link" href="/#visit-store" onClick={jumpHome('visit-store')}>Visit Us</a>
       <Link className={'nav__link' + is('/services')} to="/services">Services</Link>
-      <a className="nav__link" href="/#guide" onClick={() => setOpen(false)}>Crystal Guide</a>
+      <a className="nav__link" href="/#guide" onClick={jumpHome('guide')}>Crystal Guide</a>
       <Link className={'nav__link' + is('/blog')} to="/blog">Blog</Link>
       <Link className={'nav__link' + is('/about')} to="/about">Our Story</Link>
-      <a className="nav__link" href="/#reviews" onClick={() => setOpen(false)}>Reviews</a>
+      <a className="nav__link" href="/#reviews" onClick={jumpHome('reviews')}>Reviews</a>
       <Link className={'nav__link' + is('/community')} to="/community">Community</Link>
     </>
   );
@@ -77,6 +102,13 @@ export function Nav() {
 }
 
 export function Footer() {
+  const { pathname } = useLocation();
+  // Same fix as the Nav links above: jump directly when we're already on the
+  // route that owns the target section, otherwise let the full-page
+  // navigation to the other route happen normally.
+  const jumpTo = (id, onRoute) => (e) => {
+    if (pathname === onRoute && scrollToId(id)) e.preventDefault();
+  };
   return (
     <footer className="footer">
       <div className="nebula" style={{ opacity: .5 }}></div>
@@ -96,13 +128,14 @@ export function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <a className="foot-link" href={withUtm(shopeeUrl, 'footer_shopee')} target="_blank" rel="noopener">Shop on Shopee</a>
               <a className="foot-link" href={withUtm(tiktokUrl, 'footer_tiktok')} target="_blank" rel="noopener">Shop on TikTok</a>
-              <a className="foot-link" href="/#guide">Crystal Guide</a>
+              <a className="foot-link" href="/#guide" onClick={jumpTo('guide', '/')}>Crystal Guide</a>
               <Link className="foot-link" to="/blog">Blog</Link>
               <Link className="foot-link" to="/about">Our Story</Link>
-              <a className="foot-link" href="/#reviews">Reviews</a>
+              <a className="foot-link" href="/#reviews" onClick={jumpTo('reviews', '/')}>Reviews</a>
               <Link className="foot-link" to="/services">Services</Link>
               <Link className="foot-link" to="/community">Community</Link>
-              <a className="foot-link" href="/about#faq">FAQ</a>
+              <a className="foot-link" href="/about#faq" onClick={jumpTo('faq', '/about')}>FAQ</a>
+              <Link className="foot-link" to="/legal">Legal &amp; BIR Registration</Link>
             </div>
           </div>
           <div>
@@ -120,6 +153,12 @@ export function Footer() {
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, fontSize: 12.5, color: 'var(--muted-2)', fontFamily: 'var(--mono)' }}>
           <span>© 2026 Cheffy's Crystals · Philippines</span>
           <span>Crystals support wellbeing — they are not a substitute for medical care.</span>
+        </div>
+        <div style={{ marginTop: 20 }}>
+          <Link to="/legal" aria-label="View our BIR Registration seal" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
+            <img src="/assets/bir-registration-seal.jpg" alt="BIR Registered" style={{ height: 40, width: 'auto', borderRadius: 6, display: 'block' }}/>
+            <span style={{ fontSize: 12, color: 'var(--muted-2)', fontFamily: 'var(--mono)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>BIR Registered — view certificate</span>
+          </Link>
         </div>
       </div>
     </footer>

@@ -29,13 +29,9 @@ function SEOMeta() {
           "name": "Our Story — Cheffy's Crystals",
           "url": `${SITE_URL}/about`,
           "description": "The story of Cheffy's Crystals, an authentic healing crystal shop in the Philippines founded in 2020 by Cheffy.",
-          "mainEntity": {
-            "@type": "Organization",
-            "name": "Cheffy's Crystals",
-            "foundingDate": "2020",
-            "founder": { "@type": "Person", "name": "Cheffy", "jobTitle": "Founder" },
-            "description": "Cheffy's Crystals is a Philippine-based online crystal shop committed to affordable, authentic healing stones. Started in 2020, the shop now ships nationwide and attends bazaars across Metro Manila."
-          }
+          // References the single canonical Organization node declared in index.html
+          // instead of redeclaring it here with different/conflicting fields.
+          "mainEntity": { "@id": `${SITE_URL}/#organization` }
         },
         {
           "@type": "FAQPage",
@@ -77,7 +73,7 @@ function AboutHero() {
             <div style={{ borderRadius: 'var(--r-xl)', overflow: 'hidden', aspectRatio: '3/4', boxShadow: '0 40px 90px -30px rgba(91,42,157,.7)' }}>
               <img src="/assets/cheffy-booth.jpg" alt="Cheffy at her crystal booth with the neon Cheffy's Crystals sign at Soulstice 2024" style={{ width: '100%', height: '100%', objectFit: 'cover' }}/>
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,transparent 55%,rgba(12,6,23,.5))' }}></div>
-              <span className="badge-glow" style={{ position: 'absolute', left: 16, bottom: 16 }}>✦ Soulstice, 2024</span>
+              <span className="badge-glow" style={{ position: 'absolute', left: 16, bottom: 16 }}>✦ Soulstice event, 2024</span>
             </div>
           </div>
         </div>
@@ -201,11 +197,18 @@ function QuoteBand() {
 
 function linkify(text) {
   const parts = text.split(/(https?:\/\/[^\s]+)/g);
-  return parts.map((part, i) =>
-    part.match(/^https?:\/\//)
-      ? <a key={i} href={part} target="_blank" rel="noopener" style={{ color: 'var(--price)', textDecoration: 'underline', wordBreak: 'break-all' }}>{part}</a>
-      : part
-  );
+  const style = { color: 'var(--price)', textDecoration: 'underline', wordBreak: 'break-all' };
+  return parts.map((part, i) => {
+    if (!part.match(/^https?:\/\//)) return part;
+    // A link back to this same site should navigate in-app via React Router
+    // instead of hitting the raw absolute URL, which would force a full page
+    // reload in production and navigate off-app entirely on localhost/staging.
+    if (part.startsWith(SITE_URL)) {
+      const internalPath = part.slice(SITE_URL.length) || '/';
+      return <Link key={i} to={internalPath} style={style}>{part}</Link>;
+    }
+    return <a key={i} href={part} target="_blank" rel="noopener" style={style}>{part}</a>;
+  });
 }
 
 function FAQ() {
@@ -240,9 +243,9 @@ function FAQ() {
 
 function FindUs() {
   const socials = [
-    { s: 'Shopee',    h: 'Cheffy\'s Crystals', c: '#EE4D2D', url: 'https://shopee.ph/cheffyyyy' },
-    { s: 'TikTok',   h: '@cheffyscrystals',    c: '#25F4EE', url: 'https://tiktok.com/@cheffyscrystals' },
-    { s: 'Instagram', h: '@cheffyscrystals',   c: '#FF2E9A', url: 'https://instagram.com/cheffyscrystals' },
+    { s: 'Shopee',    h: 'Cheffy\'s Crystals', c: '#EE4D2D', url: withUtm(shopeeUrl, 'about_page_social_shopee') },
+    { s: 'TikTok',   h: '@cheffyscrystals',    c: '#25F4EE', url: withUtm(tiktokUrl, 'about_page_social_tiktok') },
+    { s: 'Instagram', h: '@cheffyscrystals',   c: '#FF2E9A', url: withUtm('https://www.instagram.com/cheffyscrystals/', 'about_page_social_instagram') },
   ];
   const lunarSoulUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('LunarSoul PH, 3F 5650 Don Pedro, Poblacion, Makati');
   return (

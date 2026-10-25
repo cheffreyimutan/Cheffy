@@ -34,7 +34,7 @@ export const SocialGlyph = {
 
 export const SOCIALS = [
   { name: 'Shopee',    color: '#EE4D2D', url: 'https://shopee.ph/cheffyyyy' },
-  { name: 'TikTok',   color: '#25F4EE', url: 'https://tiktok.com/@cheffyscrystals' },
+  { name: 'TikTok',   color: '#25F4EE', url: 'https://www.tiktok.com/@cheffyscrystals' },
   { name: 'Instagram',color: '#FF2E9A', url: 'https://www.instagram.com/cheffyscrystals/' },
   { name: 'Facebook', color: '#1877F2', url: 'https://www.facebook.com/cheffyyyy/' },
 ];

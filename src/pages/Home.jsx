@@ -7,7 +7,7 @@ import { EmailCapture } from '../components/EmailCapture';
 import { Ic, Spark, SocialGlyph } from '../components/Icons';
 import { GemGlyph } from '../components/GemGlyph';
 import { useReveal } from '../hooks/useReveal';
-import { products, categories, intents, guide, reviews, blogs, shopeeUrl, tiktokUrl, withUtm } from '../data';
+import { products, categories, intents, guide, reviews, blogs, shopeeUrl, tiktokUrl, withUtm, scrollToId } from '../data';
 
 const SITE_URL = 'https://cheffyscrystals.com';
 
@@ -27,39 +27,13 @@ function SEOMeta() {
     set('meta[name="twitter:image"]', 'content', `${SITE_URL}/assets/display-table.jpg`);
 
     // JSON-LD structured data
+    // Note: the canonical Organization (#organization), WebSite (#website), and
+    // Store (#lunarsoul-store) nodes are declared once in index.html. This page
+    // only adds page-specific nodes and references the canonical ones by @id,
+    // so crawlers never see two conflicting declarations of the same entity.
     const schema = {
       "@context": "https://schema.org",
       "@graph": [
-        {
-          "@type": "Organization",
-          "@id": `${SITE_URL}/#organization`,
-          "name": "Cheffy's Crystals",
-          "alternateName": "Cheffys Crystals",
-          "url": SITE_URL,
-          "logo": `${SITE_URL}/assets/logo.png`,
-          "description": "Affordable, authentic healing crystals sourced with love and sold with honesty in the Philippines. Started in 2020 by Cheffy, shipping nationwide.",
-          "foundingDate": "2020",
-          "founder": { "@type": "Person", "name": "Cheffy" },
-          "areaServed": { "@type": "Country", "name": "Philippines" },
-          "sameAs": [
-            "https://shopee.ph/cheffyyyy",
-            "https://www.tiktok.com/@cheffyscrystals",
-            "https://www.instagram.com/cheffyscrystals/",
-            "https://www.facebook.com/cheffyyyy/"
-          ],
-          "telephone": "+639258865615",
-          "contactPoint": [
-            { "@type": "ContactPoint", "contactType": "customer service", "telephone": "+639258865615", "availableLanguage": ["English", "Filipino"] },
-            { "@type": "ContactPoint", "contactType": "customer service", "telephone": "+639927859457", "availableLanguage": ["English", "Filipino"] }
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": `${SITE_URL}/#website`,
-          "url": SITE_URL,
-          "name": "Cheffy's Crystals",
-          "publisher": { "@id": `${SITE_URL}/#organization` }
-        },
         {
           "@type": "ItemList",
           "name": "Healing Crystals Philippines",
@@ -87,53 +61,6 @@ function SEOMeta() {
               } : {})
             }
           }))
-        },
-        {
-          "@type": "LocalBusiness",
-          "@id": `${SITE_URL}/#localbusiness`,
-          "name": "Cheffy's Crystals",
-          "description": "Online crystal shop serving all of the Philippines, shipped via Shopee and TikTok Shop. Also appears at bazaars and markets in Metro Manila and Cavite, and carried in person at LunarSoul PH in Makati.",
-          "url": SITE_URL,
-          "image": `${SITE_URL}/assets/cheffy-booth-neon.jpg`,
-          "priceRange": "₱20–₱500",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Imus",
-            "addressRegion": "Cavite",
-            "addressCountry": "PH"
-          },
-          "areaServed": ["Metro Manila", "Cavite", "Cebu", "Davao", "Philippines"],
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": "2400",
-            "bestRating": "5",
-            "worstRating": "1"
-          }
-        },
-        {
-          "@type": "Store",
-          "@id": `${SITE_URL}/#lunarsoul-store`,
-          "name": "LunarSoul PH",
-          "description": "Retail partner in Makati that carries Cheffy's Crystals' collection in person — a separate business from Cheffy's Crystals itself.",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "3F 5650 Don Pedro, Poblacion",
-            "addressLocality": "Makati",
-            "addressRegion": "Metro Manila",
-            "addressCountry": "PH"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 14.5641811,
-            "longitude": 121.0316392
-          },
-          "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": "13:00",
-            "closes": "22:00"
-          }
         }
       ]
     };
@@ -147,6 +74,10 @@ function SEOMeta() {
 }
 
 function Hero({ onShop }) {
+  // Pull the live price from the same product data the Shop section and JSON-LD
+  // use, instead of a hardcoded number, so this floating card can't drift out
+  // of sync with the real (Shopify-synced) price again.
+  const heroAmethyst = products.find((p) => p.id === 'amethyst-tumble');
   return (
     <section className="bg-cosmic" style={{ position: 'relative', overflow: 'hidden' }}>
       <div className="nebula nebula-drift"></div>
@@ -169,14 +100,14 @@ function Hero({ onShop }) {
             </p>
             <div className="hero-anim d4" style={{ display: 'flex', gap: 14, marginTop: 32, flexWrap: 'wrap' }}>
               <button className="btn btn--neon" onClick={onShop}>Shop the collection <Ic.arrow/></button>
-              <a className="btn btn--ghost" href="#guide">Find your crystal</a>
+              <a className="btn btn--ghost" href="#guide" onClick={(e) => { e.preventDefault(); scrollToId('guide'); }}>Find your crystal</a>
             </div>
             <div className="hero-anim d5" style={{ display: 'flex', gap: 30, marginTop: 40, flexWrap: 'wrap' }}>
               <div className="stat"><b>4.9<span className="u">★</span></b><span style={{ fontSize: 13, color: 'var(--muted)' }}>across Shopee and TikTok</span></div>
               <div style={{ width: 1, background: 'rgba(255,255,255,.12)' }}></div>
               <div className="stat"><b>80k<span className="u">+</span></b><span style={{ fontSize: 13, color: 'var(--muted)' }}>pieces sold nationwide</span></div>
               <div style={{ width: 1, background: 'rgba(255,255,255,.12)' }}></div>
-              <div className="stat"><b>30k<span className="u">+</span></b><span style={{ fontSize: 13, color: 'var(--muted)' }}>followers who trust us</span></div>
+              <div className="stat"><b>30K<span className="u">+</span></b><span style={{ fontSize: 13, color: 'var(--muted)' }}>followers who trust us</span></div>
             </div>
           </div>
 
@@ -185,7 +116,7 @@ function Hero({ onShop }) {
               <img src="/assets/display-table.jpg" alt="Cheffy's Crystals display table full of tumbled stones in wooden bowls at a Philippine bazaar" fetchPriority="high" loading="eager" style={{ width: '100%', height: '100%', objectFit: 'cover' }}/>
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,transparent 50%,rgba(12,6,23,.55))' }}></div>
               <div style={{ position: 'absolute', left: 18, bottom: 18, right: 18, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 10 }}>
-                <span className="badge-glow">✦ Soulstice, 2024</span>
+                <span className="badge-glow">✦ Soulstice event, 2024</span>
                 <span className="badge-glow" style={{ color: 'var(--cyan)' }}>From ₱20</span>
               </div>
             </div>
@@ -193,7 +124,7 @@ function Hero({ onShop }) {
               <div style={{ width: 40, height: 40 }}><GemGlyph c1="#9C6BD6" c2="#5B2A9D" size="100%"/></div>
               <div>
                 <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, color: '#fff' }}>Amethyst</div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>calm · ₱35</div>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>calm · ₱{heroAmethyst?.price ?? 50}</div>
               </div>
             </div>
           </div>
@@ -271,7 +202,7 @@ function Shop() {
             <h2 className="display-l" style={{ marginTop: 14, color: 'var(--ink)' }}>Find a little magic.</h2>
             <p style={{ color: 'var(--ink-soft)', maxWidth: 440, marginTop: 12, fontSize: 15.5 }}>Browse by what you need — calm, love, protection, abundance. Tap a stone to learn what it's for.</p>
           </div>
-          <div style={{ display: 'flex', gap: 10, flexShrink: 0 }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <a className="btn btn--neon" href={withUtm(shopeeUrl, 'homepage_shop_section_shopee')} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}>Shop on Shopee <Ic.arrow/></a>
             <a className="btn btn--gold" href={withUtm(tiktokUrl, 'homepage_shop_section_tiktok')} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}>Shop on TikTok <Ic.arrow/></a>
           </div>
