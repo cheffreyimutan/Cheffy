@@ -5,7 +5,7 @@ import { shopeeUrl, tiktokUrl, withUtm, scrollToId } from '../data';
 
 function Wordmark() {
   return (
-    <Link to="/" aria-label="Cheffy's Crystals home" style={{ display: 'inline-flex', lineHeight: 0 }}>
+    <Link to="/" aria-label="Cheffy's Crystals home" className="nav__wordmark" style={{ display: 'inline-flex', lineHeight: 0 }}>
       <img src="/assets/logo.png" alt="Cheffy's Crystals logo" style={{ height: 56, width: 56, borderRadius: 14, display: 'block', boxShadow: '0 0 0 1px rgba(255,255,255,.06)' }}/>
     </Link>
   );

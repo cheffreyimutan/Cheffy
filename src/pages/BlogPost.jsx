@@ -5,6 +5,7 @@ import { BlogCard } from '../components/BlogCard';
 import { Ic } from '../components/Icons';
 import { useReveal } from '../hooks/useReveal';
 import { blogs, shopeeUrl, tiktokUrl, withUtm } from '../data';
+import NotFound from './NotFound';
 
 const SITE_URL = 'https://cheffyscrystals.com';
 const BLOG_CAT_COLOR = {
@@ -89,9 +90,14 @@ function SEOMeta({ b }) {
 }
 
 export default function BlogPost() {
-  useReveal();
   const { slug } = useParams();
-  const b = blogs.find((x) => x.slug === slug) || blogs[0];
+  const b = blogs.find((x) => x.slug === slug);
+  if (!b) return <NotFound/>;
+  return <BlogArticle b={b}/>;
+}
+
+function BlogArticle({ b }) {
+  useReveal();
   const related = blogs.filter((x) => x.slug !== b.slug).slice(0, 3);
 
   return (

@@ -30,7 +30,7 @@ export function scrollToId(id) {
   return true;
 }
 
-export const categories = ["All", "Tumbled Stones", "Raw & Rough", "Points & Towers"];
+export const categories = ["All", "Tumbled Stones", "Raw & Rough", "Raw Points", "Points & Towers"];
 export const intents = ["All", "Calm", "Protection", "Abundance", "Clarity", "Grounding", "Confidence", "Love"];
 
 export const products = [
@@ -59,7 +59,7 @@ export const products = [
     blurb:"Stone of truth & wisdom — clear thinking, clear speaking.", stock:"In stock", tag:"New",
     handle:"cheffy-lapis-lazuli-gemstone-crystals",
     shopeePath:"CHEFFY-Lapis-Lazuli-Gemstone-Crystals-i.1496634.24618259728" },
-  { id:"smoky-quartz-tumble", name:"Smoky Quartz", cat:"Tumbled Stones", intent:"Grounding",
+  { id:"smoky-quartz-tumble", name:"Smoky Quartz", cat:"Raw Points", intent:"Grounding",
     price:300, was:null, c1:"#9A8C84", c2:"#4A4038", img:"/assets/smoky-quartz-tumbled.jpg",
     blurb:"Pulls you back to earth. Calms anxious overthinking.", stock:"In stock", tag:null,
     handle:"cheffy-smoky-quartz-natural-raw-points-medium-crystals",
@@ -67,6 +67,7 @@ export const products = [
   { id:"black-tourmaline", name:"Black Tourmaline", cat:"Raw & Rough", intent:"Protection",
     price:90, was:null, c1:"#3A3A44", c2:"#111114", img:"/assets/black-tourmaline.jpg",
     blurb:"Shields against negativity. A grounding guardian.", stock:"Sold out", tag:null,
+    // No product-specific Shopee URL in the repo — the card links to the shop.
     handle:"cheffy-black-tourmaline-crystals-gemstone-raw" },
   { id:"citrine-raw", name:"Citrine", cat:"Raw & Rough", intent:"Abundance",
     price:300, was:null, c1:"#FBD27A", c2:"#E0992F", img:"/assets/citrine.jpg",
@@ -86,6 +87,7 @@ export const products = [
   { id:"selenite-wand", name:"Selenite Wand", cat:"Points & Towers", intent:"Clarity",
     price:50, was:null, c1:"#F3EFE6", c2:"#CDBFA8", img:"/assets/selenite.jpg",
     blurb:"Cleanses & recharges your other crystals — no water needed.", stock:"In stock", tag:null,
+    // No product-specific Shopee URL in the repo — the card links to the shop.
     handle:"cheffy-satin-spar-small-wands-crystal-gemstone-selenite-sticks" },
   { id:"selenite-plate", name:"Selenite Plate", cat:"Raw & Rough", intent:"Clarity",
     price:null, was:null, c1:"#F3EFE6", c2:"#CDBFA8", img:"/assets/selenite-plate.jpg",
