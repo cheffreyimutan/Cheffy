@@ -39,9 +39,9 @@
     },
     "cheffy-black-tourmaline-crystals-gemstone-raw": {
       "handle": "cheffy-black-tourmaline-crystals-gemstone-raw",
-      "price": 90,
-      "was": 200,
-      "stock": "Sold out"
+      "price": 300,
+      "was": null,
+      "stock": "In stock"
     },
     "cheffy-citrine-points-raw-medium-h-q-crystal-gemstone": {
       "handle": "cheffy-citrine-points-raw-medium-h-q-crystal-gemstone",
@@ -63,8 +63,8 @@
     },
     "cheffy-satin-spar-small-wands-crystal-gemstone-selenite-sticks": {
       "handle": "cheffy-satin-spar-small-wands-crystal-gemstone-selenite-sticks",
-      "price": 50,
-      "was": null,
+      "price": 45,
+      "was": 50,
       "stock": "In stock"
     }
   }
