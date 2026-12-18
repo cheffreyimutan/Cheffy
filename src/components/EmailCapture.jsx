@@ -1,6 +1,11 @@
 import { Ic, SocialGlyph } from './Icons';
 import { shopeeUrl, tiktokUrl, withUtm } from '../data';
 
+const WHATSAPP_URL = withUtm(
+  'https://wa.me/639258865615?text=Hi%20Cheffy!%20I%20have%20a%20question%20about%20your%20crystals.',
+  'email_capture_whatsapp',
+);
+
 function WhatsAppGlyph(p) {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" {...p}>
@@ -23,13 +28,13 @@ export function EmailCapture() {
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a className="btn btn--neon" href={withUtm(shopeeUrl, 'email_capture_shopee')} target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <a className="btn btn--neon" href={withUtm(shopeeUrl, 'email_capture_shopee')} target="_blank" rel="noopener" data-platform="shopee" data-placement="email_capture" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <SocialGlyph.Shopee width="16" height="16"/> Follow on Shopee <Ic.arrow/>
             </a>
-            <a className="btn btn--ghost" href={withUtm(tiktokUrl, 'email_capture_tiktok')} target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <a className="btn btn--ghost" href={withUtm(tiktokUrl, 'email_capture_tiktok')} target="_blank" rel="noopener" data-platform="tiktok" data-placement="email_capture" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <SocialGlyph.TikTok width="16" height="16"/> Follow on TikTok <Ic.arrow/>
             </a>
-            <a className="btn btn--gold" href="https://wa.me/639258865615?text=Hi%20Cheffy!%20I%20have%20a%20question%20about%20your%20crystals." target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <a className="btn btn--gold" href={WHATSAPP_URL} target="_blank" rel="noopener" data-platform="whatsapp" data-placement="email_capture" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <WhatsAppGlyph/> Message us <Ic.arrow/>
             </a>
           </div>

@@ -1,8 +1,9 @@
 import { StrictMode, Component } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import './index.css';
 import App from './App.jsx';
+import { initAnalytics } from './analytics';
 
 class ErrorBoundary extends Component {
   constructor(props) { super(props); this.state = { error: null }; }
@@ -21,7 +22,10 @@ class ErrorBoundary extends Component {
   }
 }
 
-createRoot(document.getElementById('root')).render(
+initAnalytics();
+
+const rootEl = document.getElementById('root');
+const tree = (
   <StrictMode>
     <ErrorBoundary>
       <BrowserRouter>
@@ -30,3 +34,6 @@ createRoot(document.getElementById('root')).render(
     </ErrorBoundary>
   </StrictMode>
 );
+
+if (rootEl.hasChildNodes()) hydrateRoot(rootEl, tree);
+else createRoot(rootEl).render(tree);

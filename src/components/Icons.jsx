@@ -1,3 +1,5 @@
+import { shopeeUrl, tiktokUrl, withUtm } from '../data';
+
 export const Ic = {
   cart:     (p) => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.3 12.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.3L21 7H6"/></svg>,
   search:   (p) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" {...p}><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>,
@@ -33,8 +35,8 @@ export const SocialGlyph = {
 };
 
 export const SOCIALS = [
-  { name: 'Shopee',    color: '#EE4D2D', url: 'https://shopee.ph/cheffyyyy' },
-  { name: 'TikTok',   color: '#25F4EE', url: 'https://www.tiktok.com/@cheffyscrystals' },
-  { name: 'Instagram',color: '#FF2E9A', url: 'https://www.instagram.com/cheffyscrystals/' },
-  { name: 'Facebook', color: '#1877F2', url: 'https://www.facebook.com/cheffyyyy/' },
+  { name: 'Shopee',    color: '#EE4D2D', url: withUtm(shopeeUrl, 'footer_icon_shopee') },
+  { name: 'TikTok',   color: '#25F4EE', url: withUtm(tiktokUrl, 'footer_icon_tiktok') },
+  { name: 'Instagram',color: '#FF2E9A', url: withUtm('https://www.instagram.com/cheffyscrystals/', 'footer_icon_instagram') },
+  { name: 'Facebook', color: '#1877F2', url: withUtm('https://www.facebook.com/cheffyyyy/', 'footer_icon_facebook') },
 ];

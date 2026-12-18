@@ -1,26 +1,16 @@
 import { Ic } from './Icons';
 import { GemMedia } from './GemGlyph';
-import { shopeeUrl, withUtm } from '../data';
-
-// A missing or zero price stays blank — never ₱0 or a "price TBA" placeholder.
-function knownPrice(value) {
-  const n = typeof value === 'number' ? value : Number(value);
-  return Number.isFinite(n) && n > 0 ? n : null;
-}
-
-function peso(n) {
-  return `₱${Math.round(n).toLocaleString('en-PH')}`;
-}
+import { productShopeeUrl, withUtm, knownPrice, formatPeso } from '../data';
+import { PromoProductCallout } from './Promo';
 
 export function ProductCard({ p }) {
   const tagColor = { Bestseller: 'var(--magenta)', New: 'var(--cyan)', Starter: 'var(--gold)' }[p.tag] || 'var(--magenta)';
-  const rawUrl = p.shopeePath ? `https://shopee.ph/${p.shopeePath}` : shopeeUrl;
-  const productUrl = withUtm(rawUrl, `product_card_${p.id}`);
+  const productUrl = withUtm(productShopeeUrl(p), `product_card_${p.id}`);
   const price = knownPrice(p.price);
   const was = knownPrice(p.was);
   const soldOut = p.stock === 'Sold out';
   return (
-    <article className="card" itemScope itemType="https://schema.org/Product">
+    <article className="card" itemScope itemType="https://schema.org/Product" data-product-name={p.name} data-price-php={price ?? ''}>
       <div className="card__media">
         <GemMedia p={p}/>
         {p.tag && (
@@ -37,8 +27,8 @@ export function ProductCard({ p }) {
         <div className="card__name" itemProp="name">{p.name}</div>
         {price != null && (
           <p className="card__price">
-            <span>{peso(price)}</span>
-            {was != null && was > price && <span className="card__price-was">{peso(was)}</span>}
+            <span>{formatPeso(price)}</span>
+            {was != null && was > price && <span className="card__price-was">{formatPeso(was)}</span>}
             <meta itemProp="priceCurrency" content="PHP"/>
             <meta itemProp="price" content={price}/>
           </p>
@@ -48,9 +38,22 @@ export function ProductCard({ p }) {
         {soldOut ? (
           <span className="card__soldout" role="status">Sold out</span>
         ) : (
-          <a className="btn btn--neon btn--sm btn--block" href={productUrl} target="_blank" rel="noopener" style={{ marginTop: 'auto', textDecoration: 'none' }}>
-            Shop on Shopee <Ic.arrow width="15" height="15"/>
-          </a>
+          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <PromoProductCallout product={p}/>
+            <a
+              className="btn btn--neon btn--sm btn--block"
+              href={productUrl}
+              target="_blank"
+              rel="noopener"
+              data-platform="shopee"
+              data-placement="product_card"
+              data-product-name={p.name}
+              data-price-php={price ?? ''}
+              style={{ textDecoration: 'none' }}
+            >
+              Shop on Shopee <Ic.arrow width="15" height="15"/>
+            </a>
+          </div>
         )}
       </div>
     </article>

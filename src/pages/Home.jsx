@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Nav, Footer } from '../components/Nav';
 import { ProductCard } from '../components/ProductCard';
@@ -7,7 +7,8 @@ import { EmailCapture } from '../components/EmailCapture';
 import { Ic, Spark, SocialGlyph } from '../components/Icons';
 import { GemGlyph } from '../components/GemGlyph';
 import { useReveal } from '../hooks/useReveal';
-import { products, categories, intents, guide, reviews, blogs, shopeeUrl, tiktokUrl, withUtm, scrollToId } from '../data';
+import { products, categories, intents, guide, reviews, blogs, shopeeUrl, tiktokUrl, withUtm } from '../data';
+import { track } from '../analytics';
 
 const SITE_URL = 'https://cheffyscrystals.com';
 
@@ -100,7 +101,7 @@ function Hero({ onShop }) {
             </p>
             <div className="hero-anim d4" style={{ display: 'flex', gap: 14, marginTop: 32, flexWrap: 'wrap' }}>
               <button className="btn btn--neon" onClick={onShop}>Shop the collection <Ic.arrow/></button>
-              <a className="btn btn--ghost" href="#guide" onClick={(e) => { e.preventDefault(); scrollToId('guide'); }}>Find your crystal</a>
+              <Link className="btn btn--ghost" to="/quiz">Find your crystal</Link>
             </div>
             <div className="hero-anim d5" style={{ display: 'flex', gap: 30, marginTop: 40, flexWrap: 'wrap' }}>
               <div className="stat"><b>4.9<span className="u">★</span></b><span style={{ fontSize: 13, color: 'var(--muted)' }}>across Shopee and TikTok</span></div>
@@ -136,11 +137,11 @@ function Hero({ onShop }) {
 }
 
 function AsSeenTikTok() {
-  const url = 'https://www.tiktok.com/@cheffyscrystals/video/7526548660553878791';
+  const url = withUtm('https://www.tiktok.com/@cheffyscrystals/video/7526548660553878791', 'homepage_tiktok_video');
   return (
     <section className="bg-cosmic section--tight">
       <div className="wrap">
-        <a href={url} target="_blank" rel="noopener" className="tiktok-band reveal">
+        <a href={url} target="_blank" rel="noopener" className="tiktok-band reveal" data-platform="tiktok" data-placement="tiktok_band">
           <div className="tiktok-band__thumb">
             <img src="/assets/cheffy-booth.jpg" alt="Cheffy at her crystal booth — as seen on TikTok @cheffyscrystals"/>
             <span className="tiktok-band__play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
@@ -189,6 +190,14 @@ function TrustBar() {
 function Shop() {
   const [cat, setCat] = useState('All');
   const [intent, setIntent] = useState('All');
+  const filtersReady = useRef(false);
+  useEffect(() => {
+    if (!filtersReady.current) {
+      filtersReady.current = true;
+      return;
+    }
+    track('catalog_filter', { category: cat, intent });
+  }, [cat, intent]);
   const list = products
     .filter((p) => (cat === 'All' || p.cat === cat) && (intent === 'All' || p.intent === intent))
     .slice()
@@ -203,8 +212,8 @@ function Shop() {
             <p style={{ color: 'var(--ink-soft)', maxWidth: 440, marginTop: 12, fontSize: 15.5 }}>Browse by what you need — calm, love, protection, abundance. Tap a stone to learn what it's for.</p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a className="btn btn--neon" href={withUtm(shopeeUrl, 'homepage_shop_section_shopee')} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}>Shop on Shopee <Ic.arrow/></a>
-            <a className="btn btn--gold" href={withUtm(tiktokUrl, 'homepage_shop_section_tiktok')} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}>Shop on TikTok <Ic.arrow/></a>
+            <a className="btn btn--neon" href={withUtm(shopeeUrl, 'homepage_shop_section_shopee')} target="_blank" rel="noopener" data-platform="shopee" data-placement="shop" style={{ textDecoration: 'none' }}>Shop on Shopee <Ic.arrow/></a>
+            <a className="btn btn--gold" href={withUtm(tiktokUrl, 'homepage_shop_section_tiktok')} target="_blank" rel="noopener" data-platform="tiktok" data-placement="shop" style={{ textDecoration: 'none' }}>Shop on TikTok <Ic.arrow/></a>
           </div>
         </div>
         <p style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--ink-muted)', marginTop: 12 }}>
@@ -224,7 +233,7 @@ function Shop() {
         </div>
         {list.length > 0 && (
           <div style={{ textAlign: 'center', marginTop: 36 }}>
-            <a className="btn btn--neon" href={withUtm(shopeeUrl, 'homepage_shop_view_more')} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}>View more on Shopee <Ic.arrow/></a>
+            <a className="btn btn--neon" href={withUtm(shopeeUrl, 'homepage_shop_view_more')} target="_blank" rel="noopener" data-platform="shopee" data-placement="shop" style={{ textDecoration: 'none' }}>View more on Shopee <Ic.arrow/></a>
           </div>
         )}
         {list.length === 0 && (
@@ -246,7 +255,10 @@ function Guide() {
           <p className="eyebrow" style={{ color: 'var(--price)' }}>✦ Crystal guide for beginners</p>
           <h2 className="display-l" style={{ marginTop: 14, color: 'var(--ink)' }}>New to crystals? Start here.</h2>
           <p style={{ color: 'var(--ink-soft)', marginTop: 12, fontSize: 15.5 }}>No mysticism degree required. Here's what each of our most-loved stones is actually for.</p>
-          <Link className="btn btn--gold btn--sm" to="/blog" style={{ marginTop: 22, display: 'inline-flex' }}>Read the blog — crystal guides &amp; care <Ic.arrow/></Link>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 22 }}>
+            <Link className="btn btn--neon btn--sm" to="/quiz">Find your crystal <Ic.arrow/></Link>
+            <Link className="btn btn--gold btn--sm" to="/blog">Read the blog — crystal guides &amp; care <Ic.arrow/></Link>
+          </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 20 }} className="guide-grid">
           {guide.map((g, i) => (
@@ -282,14 +294,14 @@ function DeliveryBand() {
               Order through <b style={{ color: '#fff' }}>Shopee</b> or <b style={{ color: 'var(--cyan)' }}>TikTok Shop</b> for familiar payment options, buyer protection, and live order tracking. We hand-pack every parcel and ship nationwide via J&amp;T.
             </p>
             <div style={{ display: 'flex', gap: 14, marginTop: 24, flexWrap: 'wrap', alignItems: 'center' }}>
-              <a className="btn btn--neon" href={withUtm(shopeeUrl, 'homepage_delivery_band_shopee')} target="_blank" rel="noopener">Shop on Shopee <Ic.arrow/></a>
-              <a className="btn btn--ghost" href={withUtm(tiktokUrl, 'homepage_delivery_band_tiktok')} target="_blank" rel="noopener">Shop on TikTok <Ic.arrow/></a>
+              <a className="btn btn--neon" href={withUtm(shopeeUrl, 'homepage_delivery_band_shopee')} target="_blank" rel="noopener" data-platform="shopee" data-placement="delivery_band">Shop on Shopee <Ic.arrow/></a>
+              <a className="btn btn--ghost" href={withUtm(tiktokUrl, 'homepage_delivery_band_tiktok')} target="_blank" rel="noopener" data-platform="tiktok" data-placement="delivery_band">Shop on TikTok <Ic.arrow/></a>
               <span className="chip" style={{ background: 'rgba(52,227,255,.12)', color: 'var(--cyan)', boxShadow: 'inset 0 0 0 1px rgba(52,227,255,.3)' }}>
                 <Ic.pin width="14" height="14"/> Nationwide delivery
               </span>
             </div>
             <p style={{ color: 'var(--muted)', marginTop: 16, fontSize: 14.5 }}>
-              We ship nationwide. Same-day delivery also available in select areas — <a href="https://www.instagram.com/cheffyscrystals/" target="_blank" rel="noopener" style={{ color: 'var(--cyan)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>inquire here</a>.
+              We ship nationwide. Same-day delivery also available in select areas — <a href={withUtm('https://www.instagram.com/cheffyscrystals/', 'homepage_same_day_instagram')} target="_blank" rel="noopener" data-platform="consultation" data-placement="delivery_band" style={{ color: 'var(--cyan)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>inquire here</a>.
             </p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
@@ -331,7 +343,7 @@ function PhysicalStore() {
                 <h3 style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 17, color: 'var(--ink)', margin: 0 }}>LunarSoul PH</h3>
                 <div style={{ color: 'var(--ink-soft)', fontSize: 15, marginTop: 2 }}>3F 5650 Don Pedro, Poblacion, Makati</div>
                 <div style={{ color: 'var(--ink-soft)', fontSize: 15, marginTop: 6 }}>Open daily, 1PM–10PM</div>
-                <div style={{ color: 'var(--ink-soft)', fontSize: 15, marginTop: 2 }}>Questions first? Call/text <a href="tel:+639258865615" style={{ color: 'var(--price)', textDecoration: 'underline' }}>0925 886 5615</a></div>
+                <div style={{ color: 'var(--ink-soft)', fontSize: 15, marginTop: 2 }}>Questions first? Call/text <a href="tel:+639258865615" data-platform="phone" data-placement="visit_store" style={{ color: 'var(--price)', textDecoration: 'underline' }}>0925 886 5615</a></div>
               </div>
             </div>
             <a className="btn btn--neon" href={directionsUrl} target="_blank" rel="noopener" style={{ textDecoration: 'none', marginTop: 24, display: 'inline-flex' }}>Get directions <Ic.arrow/></a>
@@ -365,7 +377,7 @@ function Reviews() {
           <div style={{ display: 'flex', gap: 7, alignItems: 'center' }}>
             <span style={{ display: 'flex', color: 'var(--gold)' }}>{[0,1,2,3,4].map((i) => <Ic.star key={i}/>)}</span>
             <span style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 16, color: '#fff' }}>4.9</span>
-            <a href={withUtm(shopeeUrl, 'reviews_rating_count')} target="_blank" rel="noopener" style={{ color: 'var(--muted)', fontSize: 14, textDecoration: 'underline', textUnderlineOffset: '3px' }}>· 2,400+ ratings on Shopee</a>
+            <a href={withUtm(shopeeUrl, 'reviews_rating_count')} target="_blank" rel="noopener" data-platform="shopee" data-placement="reviews" style={{ color: 'var(--muted)', fontSize: 14, textDecoration: 'underline', textUnderlineOffset: '3px' }}>· 2,400+ ratings on Shopee</a>
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 20 }} className="reviews-grid">

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Spark } from './Icons';
 
 export function hexA(hex, a) {
@@ -7,7 +8,9 @@ export function hexA(hex, a) {
 }
 
 export function GemGlyph({ c1, c2, size = '62%', glow = true }) {
-  const gid = 'g' + Math.random().toString(36).slice(2, 8);
+  // useId is stable across server render and hydration. Math.random() was not,
+  // and it broke hydrateRoot on every gem mark.
+  const gid = `gem${useId().replace(/:/g, '')}`;
   return (
     <svg viewBox="0 0 100 100" style={{ width: size, height: size, overflow: 'visible' }} aria-hidden="true">
       <defs>

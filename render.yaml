@@ -2,10 +2,16 @@ services:
   - type: web
     name: cheffys-crystals
     env: static
-    buildCommand: npm install && npm run fetch:shopify && npm run build && npm run prerender
+    # fetch:shopify refreshes PHP prices, then build generates llms/sitemap,
+    # the client bundle, and per-route HTML. Prerender is inside `npm run build`
+    # and exits non-zero if a route comes back as an empty shell.
+    buildCommand: npm install && npm run fetch:shopify && npm run build
     envVars:
       - key: NODE_VERSION
-        value: 20
+        value: "22"
+      # Vite inlines this at build time. Set the GA4 id in the Render dashboard.
+      - key: VITE_GA_MEASUREMENT_ID
+        sync: false
     routes:
       - type: rewrite
         source: /sitemap.xml
@@ -13,6 +19,90 @@ services:
       - type: rewrite
         source: /robots.txt
         destination: /robots.txt
+      - type: rewrite
+        source: /llms.txt
+        destination: /llms.txt
+      - type: rewrite
+        source: /llms-full.txt
+        destination: /llms-full.txt
+      - type: redirect
+        source: /about/
+        destination: /about
+      - type: rewrite
+        source: /about
+        destination: /about/index.html
+      - type: redirect
+        source: /services/
+        destination: /services
+      - type: rewrite
+        source: /services
+        destination: /services/index.html
+      - type: redirect
+        source: /quiz/
+        destination: /quiz
+      - type: rewrite
+        source: /quiz
+        destination: /quiz/index.html
+      - type: redirect
+        source: /blog/
+        destination: /blog
+      - type: rewrite
+        source: /blog
+        destination: /blog/index.html
+      - type: redirect
+        source: /community/
+        destination: /community
+      - type: rewrite
+        source: /community
+        destination: /community/index.html
+      - type: redirect
+        source: /legal/
+        destination: /legal
+      - type: rewrite
+        source: /legal
+        destination: /legal/index.html
+      - type: redirect
+        source: /blog/what-crystal-is-right-for-you/
+        destination: /blog/what-crystal-is-right-for-you
+      - type: rewrite
+        source: /blog/what-crystal-is-right-for-you
+        destination: /blog/what-crystal-is-right-for-you/index.html
+      - type: redirect
+        source: /blog/how-to-use-your-crystals/
+        destination: /blog/how-to-use-your-crystals
+      - type: rewrite
+        source: /blog/how-to-use-your-crystals
+        destination: /blog/how-to-use-your-crystals/index.html
+      - type: redirect
+        source: /blog/crystal-care-101-no-babad/
+        destination: /blog/crystal-care-101-no-babad
+      - type: rewrite
+        source: /blog/crystal-care-101-no-babad
+        destination: /blog/crystal-care-101-no-babad/index.html
+      - type: redirect
+        source: /blog/unboxing-magic/
+        destination: /blog/unboxing-magic
+      - type: rewrite
+        source: /blog/unboxing-magic
+        destination: /blog/unboxing-magic/index.html
+      - type: redirect
+        source: /blog/top-5-crystals-for-beginners/
+        destination: /blog/top-5-crystals-for-beginners
+      - type: rewrite
+        source: /blog/top-5-crystals-for-beginners
+        destination: /blog/top-5-crystals-for-beginners/index.html
+      - type: redirect
+        source: /blog/top-5-crystals-for-employees-students/
+        destination: /blog/top-5-crystals-for-employees-students
+      - type: rewrite
+        source: /blog/top-5-crystals-for-employees-students
+        destination: /blog/top-5-crystals-for-employees-students/index.html
+      - type: redirect
+        source: /blog/top-5-most-popular-crystals/
+        destination: /blog/top-5-most-popular-crystals
+      - type: rewrite
+        source: /blog/top-5-most-popular-crystals
+        destination: /blog/top-5-most-popular-crystals/index.html
       - type: rewrite
         source: /*
         destination: /index.html
