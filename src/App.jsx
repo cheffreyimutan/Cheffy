@@ -7,6 +7,7 @@ import BlogPost from './pages/BlogPost';
 import Community from './pages/Community';
 import Services from './pages/Services';
 import Legal from './pages/Legal';
+import NotFound from './pages/NotFound';
 
 // A plain <a href="/path#id"> (used for cross-page footer/nav links) triggers a
 // full browser navigation, not a React Router transition — so on arrival we have
@@ -88,6 +89,7 @@ export default function App() {
         <Route path="/community"  element={<Community/>}/>
         <Route path="/services"   element={<Services/>}/>
         <Route path="/legal"      element={<Legal/>}/>
+        <Route path="*"           element={<NotFound/>}/>
       </Routes>
     </>
   );
