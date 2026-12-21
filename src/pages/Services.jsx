@@ -175,6 +175,8 @@ function ServiceCard({ s, cat }) {
         href="#inquire"
         onClick={jumpToInquire}
         className="btn btn--gold btn--sm"
+        data-platform="consultation"
+        data-placement="services_enquiry"
         style={{ alignSelf: 'flex-start', marginTop: 'auto', textDecoration: 'none' }}
       >
         Send an enquiry <Ic.arrow width="15" height="15"/>
@@ -205,7 +207,7 @@ export default function Services() {
               <p style={{ fontSize: 'clamp(16px,1.5vw,19px)', color: 'var(--muted)', maxWidth: 540, marginTop: 22, lineHeight: 1.7 }}>
                 From intimate 1:1 consultations to corporate wellness keynotes — Cheffy brings modern, grounded holistic wellness to individuals, teams, and events across the Philippines.
               </p>
-              <a href="#inquire" onClick={jumpToInquire} className="btn btn--neon" style={{ marginTop: 32, display: 'inline-flex', textDecoration: 'none' }}>
+              <a href="#inquire" onClick={jumpToInquire} className="btn btn--neon" data-platform="consultation" data-placement="services_hero" style={{ marginTop: 32, display: 'inline-flex', textDecoration: 'none' }}>
                 Send an enquiry <Ic.arrow/>
               </a>
             </div>
@@ -278,6 +280,8 @@ export default function Services() {
                 target="_blank"
                 rel="noopener"
                 className="btn btn--neon"
+                data-platform="consultation"
+                data-placement="services_form"
                 style={{ textDecoration: 'none', fontSize: 17, padding: '16px 36px' }}
               >
                 Send an enquiry <Ic.arrow/>

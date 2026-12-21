@@ -17,6 +17,23 @@ export function withUtm(url, content) {
   return u.toString();
 }
 
+export function productShopeeUrl(p) {
+  if (p?.shopeePath) return `https://shopee.ph/${p.shopeePath}`;
+  return shopeeUrl;
+}
+
+export function knownPrice(value) {
+  const n = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+export function formatPeso(n) {
+  const rounded = Math.round(Number(n));
+  return `₱${String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+}
+
+export const pricesFetchedAt = liveProducts.fetchedAt || null;
+
 // Smoothly scrolls to an in-page section and keeps the URL's hash in sync,
 // without depending on React Router to notice the change (a plain <a href="#id">
 // click on the current route doesn't reliably trigger a router re-render, so a

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Ic, SocialGlyph, SOCIALS } from './Icons';
 import { shopeeUrl, tiktokUrl, withUtm, scrollToId } from '../data';
+import { PromoBar } from './Promo';
 
 function Wordmark() {
   return (
@@ -55,10 +56,11 @@ export function Nav() {
 
   const navLinks = (
     <>
-      <a className="nav__link" href={withUtm(shopeeUrl, 'nav_shopee')} target="_blank" rel="noopener">Shopee</a>
-      <a className="nav__link" href={withUtm(tiktokUrl, 'nav_tiktok')} target="_blank" rel="noopener">TikTok</a>
+      <a className="nav__link" href={withUtm(shopeeUrl, 'nav_shopee')} target="_blank" rel="noopener" data-platform="shopee" data-placement="nav">Shopee</a>
+      <a className="nav__link" href={withUtm(tiktokUrl, 'nav_tiktok')} target="_blank" rel="noopener" data-platform="tiktok" data-placement="nav">TikTok</a>
       <a className="nav__link" href="/#visit-store" onClick={jumpHome('visit-store')}>Visit Us</a>
       <Link className={'nav__link' + is('/services')} to="/services">Services</Link>
+      <Link className={'nav__link nav__link--gold' + is('/quiz')} to="/quiz">Find Your Crystal</Link>
       <a className="nav__link" href="/#guide" onClick={jumpHome('guide')}>Crystal Guide</a>
       <Link className={'nav__link' + is('/blog')} to="/blog">Blog</Link>
       <Link className={'nav__link' + is('/about')} to="/about">Our Story</Link>
@@ -69,6 +71,7 @@ export function Nav() {
 
   return (
     <>
+      <PromoBar/>
       <Announce/>
       <header className="nav">
         <div className="wrap nav__inner">
@@ -77,8 +80,8 @@ export function Nav() {
             {navLinks}
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <a className="btn btn--neon btn--sm nav__shop-btn" href={withUtm(shopeeUrl, 'nav_shop_button_shopee')} target="_blank" rel="noopener" style={{ textDecoration: 'none', gap: 6 }}><SocialGlyph.Shopee width="14" height="14"/> Shopee</a>
-            <a className="btn btn--ghost btn--sm nav__shop-btn nav__shop-btn--secondary" href={withUtm(tiktokUrl, 'nav_shop_button_tiktok')} target="_blank" rel="noopener" style={{ textDecoration: 'none', gap: 6 }}><SocialGlyph.TikTok width="14" height="14"/> TikTok</a>
+            <a className="btn btn--neon btn--sm nav__shop-btn" href={withUtm(shopeeUrl, 'nav_shop_button_shopee')} target="_blank" rel="noopener" data-platform="shopee" data-placement="nav" style={{ textDecoration: 'none', gap: 6 }}><SocialGlyph.Shopee width="14" height="14"/> Shopee</a>
+            <a className="btn btn--ghost btn--sm nav__shop-btn nav__shop-btn--secondary" href={withUtm(tiktokUrl, 'nav_shop_button_tiktok')} target="_blank" rel="noopener" data-platform="tiktok" data-placement="nav" style={{ textDecoration: 'none', gap: 6 }}><SocialGlyph.TikTok width="14" height="14"/> TikTok</a>
             <button
               type="button"
               className="nav__mobile-toggle icon-btn"
@@ -126,8 +129,9 @@ export function Footer() {
           <div>
             <div className="eyebrow" style={{ marginBottom: 16 }}>Explore</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <a className="foot-link" href={withUtm(shopeeUrl, 'footer_shopee')} target="_blank" rel="noopener">Shop on Shopee</a>
-              <a className="foot-link" href={withUtm(tiktokUrl, 'footer_tiktok')} target="_blank" rel="noopener">Shop on TikTok</a>
+              <a className="foot-link" href={withUtm(shopeeUrl, 'footer_shopee')} target="_blank" rel="noopener" data-platform="shopee" data-placement="footer">Shop on Shopee</a>
+              <a className="foot-link" href={withUtm(tiktokUrl, 'footer_tiktok')} target="_blank" rel="noopener" data-platform="tiktok" data-placement="footer">Shop on TikTok</a>
+              <Link className="foot-link" to="/quiz">Find Your Crystal</Link>
               <a className="foot-link" href="/#guide" onClick={jumpTo('guide', '/')}>Crystal Guide</a>
               <Link className="foot-link" to="/blog">Blog</Link>
               <Link className="foot-link" to="/about">Our Story</Link>
@@ -143,7 +147,8 @@ export function Footer() {
             <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
               {SOCIALS.map((s) => {
                 const G = SocialGlyph[s.name];
-                return <a key={s.name} className="soc" href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name} style={{ '--soc-c': s.color }}><G/></a>;
+                const platform = s.name === 'Shopee' ? 'shopee' : s.name === 'TikTok' ? 'tiktok' : '';
+                return <a key={s.name} className="soc" href={s.url} target="_blank" rel="noopener" aria-label={s.name} title={s.name} data-platform={platform || undefined} data-placement="footer" style={{ '--soc-c': s.color }}><G/></a>;
               })}
             </div>
             <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: 0 }}>@cheffyscrystals · Cheffy's Crystals</p>

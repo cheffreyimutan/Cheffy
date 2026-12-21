@@ -7,7 +7,11 @@ import BlogPost from './pages/BlogPost';
 import Community from './pages/Community';
 import Services from './pages/Services';
 import Legal from './pages/Legal';
+import Quiz from './pages/Quiz';
 import NotFound from './pages/NotFound';
+import RouteHead from './components/RouteHead';
+import SiteAnalytics from './components/SiteAnalytics';
+import { normalizePath } from './seo';
 
 // A plain <a href="/path#id"> (used for cross-page footer/nav links) triggers a
 // full browser navigation, not a React Router transition — so on arrival we have
@@ -78,10 +82,15 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const location = useLocation();
+  const path = normalizePath(location.pathname);
+  const routed = path + location.search + location.hash;
   return (
     <>
+      <RouteHead/>
+      <SiteAnalytics/>
       <ScrollManager/>
-      <Routes>
+      <Routes location={routed}>
         <Route path="/"           element={<Home/>}/>
         <Route path="/about"      element={<About/>}/>
         <Route path="/blog"       element={<Blog/>}/>
@@ -89,6 +98,7 @@ export default function App() {
         <Route path="/community"  element={<Community/>}/>
         <Route path="/services"   element={<Services/>}/>
         <Route path="/legal"      element={<Legal/>}/>
+        <Route path="/quiz"       element={<Quiz/>}/>
         <Route path="*"           element={<NotFound/>}/>
       </Routes>
     </>
