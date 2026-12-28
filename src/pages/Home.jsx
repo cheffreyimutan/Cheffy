@@ -100,8 +100,8 @@ function Hero({ onShop }) {
               Hand-checked healing crystals for stressed minds and curious beginners. Sourced with love, sold with honesty — starting at just <b style={{ color: '#fff' }}>₱20</b>.
             </p>
             <div className="hero-anim d4" style={{ display: 'flex', gap: 14, marginTop: 32, flexWrap: 'wrap' }}>
+              <Link className="btn btn--gold" to="/quiz">Find your crystal <Ic.arrow/></Link>
               <button className="btn btn--neon" onClick={onShop}>Shop the collection <Ic.arrow/></button>
-              <Link className="btn btn--ghost" to="/quiz">Find your crystal</Link>
             </div>
             <div className="hero-anim d5" style={{ display: 'flex', gap: 30, marginTop: 40, flexWrap: 'wrap' }}>
               <div className="stat"><b>4.9<span className="u">★</span></b><span style={{ fontSize: 13, color: 'var(--muted)' }}>across Shopee and TikTok</span></div>
@@ -132,6 +132,21 @@ function Hero({ onShop }) {
         </div>
       </div>
       <div className="hairline"></div>
+    </section>
+  );
+}
+
+function QuizCallout() {
+  return (
+    <section className="quiz-callout bg-cosmic" aria-labelledby="home-quiz-title">
+      <div className="wrap quiz-callout__inner">
+        <div className="quiz-callout__copy">
+          <p className="eyebrow">✦ 1-minute quiz</p>
+          <h2 id="home-quiz-title">Find your crystal</h2>
+          <p>Answer four quick questions and get matches from the live collection.</p>
+        </div>
+        <Link className="btn btn--gold" to="/quiz">Start the quiz <Ic.arrow/></Link>
+      </div>
     </section>
   );
 }
@@ -461,6 +476,7 @@ export default function Home() {
       <SEOMeta/>
       <Nav/>
       <main>
+        <QuizCallout/>
         <Hero onShop={() => document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })}/>
         <Shop/>
         <TrustBar/>
