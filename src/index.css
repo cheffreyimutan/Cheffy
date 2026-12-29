@@ -628,8 +628,66 @@ p { line-height: 1.65; }
   box-shadow: inset 0 0 0 2px var(--gold);
 }
 .quiz-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.quiz-email { margin-top: 0; }
+.quiz-email__form { margin-top: 18px; }
+.quiz-email__label {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.quiz-email__row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.quiz-email__row input[type="email"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  box-shadow: inset 0 0 0 1.5px var(--cream-3);
+}
+.quiz-email__row input[type="email"]:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.quiz-email__disclaimer {
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.quiz-email__disclaimer a {
+  color: var(--price);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quiz-email__error {
+  margin: 10px 0 0;
+  color: var(--price);
+  font-size: 14px;
+}
+.quiz-email__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 @media (max-width: 900px) {
   .quiz-options, .quiz-results { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .quiz-email__row .btn { width: 100%; }
 }
 
 /* Homepage quiz entry — visible as soon as the page loads */

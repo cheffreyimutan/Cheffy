@@ -143,7 +143,7 @@ function QuizCallout() {
         <div className="quiz-callout__copy">
           <p className="eyebrow">✦ 1-minute quiz</p>
           <h2 id="home-quiz-title">Find your crystal</h2>
-          <p>Answer four quick questions and get matches from the live collection.</p>
+          <p>Answer five short questions about how you have been feeling and get matches from the live collection.</p>
         </div>
         <Link className="btn btn--gold" to="/quiz">Start the quiz <Ic.arrow/></Link>
       </div>
