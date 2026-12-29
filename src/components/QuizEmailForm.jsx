@@ -48,7 +48,7 @@ export function QuizEmailForm({ payload, recommendedCrystals }) {
       <div className="quiz-card quiz-email" role="status">
         <p className="eyebrow" style={{ color: 'var(--price)' }}>✦ Sent</p>
         <h2 className="display-m" style={{ marginTop: 10, color: 'var(--ink)', fontSize: 'clamp(22px,3vw,30px)' }}>
-          Check your inbox.
+          Sent! Check your inbox in a few minutes, and your spam folder just in case.
         </h2>
         <p style={{ color: 'var(--ink-soft)', marginTop: 10 }}>
           Your crystal summary is on its way, and you are on the Cheffy's Crystals mailing list. You can unsubscribe anytime.

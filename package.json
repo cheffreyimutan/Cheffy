@@ -8,6 +8,7 @@
     "build": "node scripts/generate-discovery.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "test": "node --test src/quizDelivery.test.js",
     "fetch:shopify": "node scripts/fetch-shopify-prices.mjs",
     "prerender": "node scripts/prerender.mjs",
     "discover": "node scripts/generate-discovery.mjs"
