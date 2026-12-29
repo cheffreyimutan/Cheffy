@@ -94,7 +94,7 @@ export function PromoVoucherCard({ placement = 'quiz_result', utmContent = 'quiz
   const shopUrl = withUtm(shopeeUrl, utmContent);
   return (
     <aside className="promo-card">
-      <p className="eyebrow" style={{ color: 'var(--gold-dim)' }}>✦ Website exclusive</p>
+      <p className="eyebrow" style={{ color: 'var(--price)' }}>✦ Website exclusive</p>
       <h2 className="promo-card__title">{promo.headline}</h2>
       <p className="promo-card__sub">{promo.subtext}</p>
       <div className="promo-card__row">

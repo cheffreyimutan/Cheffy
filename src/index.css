@@ -212,11 +212,11 @@ p { line-height: 1.65; }
 
 .nav__quiz-btn { display: none; }
 .nav .btn--gold {
-  background: var(--gold);
-  color: var(--ink);
-  box-shadow: 0 8px 24px -14px rgba(229, 185, 94, .9);
+  background: transparent;
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1.5px var(--gold);
 }
-.nav .btn--gold:hover { background: #f2d089; color: var(--ink); }
+.nav .btn--gold:hover { background: var(--gold); color: var(--ink); }
 .nav__mobile-toggle { display: none; }
 .nav__mobile-panel { display: none; }
 .nav__mobile-overlay {
@@ -243,9 +243,10 @@ p { line-height: 1.65; }
   .nav__mobile-links .nav__link { padding: 13px 0; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,.06); }
 }
 .announce {
-  background: linear-gradient(90deg, var(--royal-dim), var(--royal), var(--royal-dim));
+  background: var(--plum);
   color: #fff; font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
   text-align: center; padding: 8px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
 }
 .announce b { color: var(--cyan); }
 
@@ -541,13 +542,18 @@ p { line-height: 1.65; }
 .promo-callout {
   padding: 8px 10px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #fff8ea, #f8efd4);
-  box-shadow: inset 0 0 0 1px rgba(184, 146, 63, .5);
+  background: linear-gradient(180deg, #fff7fb, #ffeaf4);
+  box-shadow: inset 0 0 0 1px rgba(200, 30, 116, .28);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
 }
+.promo-callout .promo-copy {
+  background: #C81E74;
+  color: #fff;
+}
+.promo-callout .promo-copy:hover { background: #9d145c; }
 .promo-callout__offer {
   margin: 0;
   font-family: var(--display);
@@ -557,12 +563,21 @@ p { line-height: 1.65; }
   line-height: 1.35;
 }
 .promo-card {
-  background: #fff;
+  background: #fff7fb;
   border-radius: var(--r-lg);
   padding: 22px 22px 18px;
   margin-bottom: 22px;
-  box-shadow: var(--shadow-card), inset 0 0 0 1.5px rgba(184, 146, 63, .55);
+  box-shadow: var(--shadow-card), inset 0 0 0 1.5px rgba(200, 30, 116, .32);
 }
+.promo-card .promo-bar__code {
+  background: var(--ink);
+  color: #fff;
+}
+.promo-card .promo-copy {
+  background: #C81E74;
+  color: #fff;
+}
+.promo-card .promo-copy:hover { background: #9d145c; }
 .promo-card__title {
   font-family: var(--display);
   font-weight: 700;
@@ -619,10 +634,8 @@ p { line-height: 1.65; }
 
 /* Homepage quiz entry — visible as soon as the page loads */
 .quiz-callout {
-  border-bottom: 1px solid rgba(255,255,255,.07);
-  background:
-    linear-gradient(100deg, rgba(229,185,94,.18), rgba(255,46,154,.12) 52%, rgba(91,42,157,.22)),
-    var(--void);
+  border-bottom: 1px solid rgba(229,185,94,.22);
+  background: var(--plum);
 }
 .quiz-callout__inner {
   display: flex;
