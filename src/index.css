@@ -468,8 +468,8 @@ p { line-height: 1.65; }
 
 /* PROMO — website-exclusive Shopee voucher */
 .promo-bar {
-  background: linear-gradient(100deg, #6d5018, var(--gold) 42%, #f6e2ae 70%, var(--gold));
-  color: var(--ink);
+  background: linear-gradient(100deg, var(--magenta), #C81E74);
+  color: #fff;
   padding: 12px 18px;
   display: flex;
   flex-direction: column;
@@ -503,7 +503,17 @@ p { line-height: 1.65; }
   line-height: 1.45;
   color: var(--ink-soft);
 }
-.promo-bar__note { color: var(--ink); font-weight: 600; }
+.promo-bar__note { color: #fff; font-weight: 600; }
+.promo-bar .promo-bar__code {
+  background: #fff;
+  color: #C81E74;
+}
+.promo-bar .promo-copy {
+  background: #fff;
+  color: #C81E74;
+}
+.promo-bar .promo-copy:hover { background: #ffe6f3; color: #9d145c; }
+.promo-bar .promo-copy:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .promo-bar__shop {
   display: inline-flex;
   align-items: center;
@@ -511,10 +521,11 @@ p { line-height: 1.65; }
   font-family: var(--display);
   font-weight: 700;
   font-size: 13.5px;
-  color: var(--ink);
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.promo-bar__shop:hover { color: #ffe6f3; }
 .promo-copy {
   font-family: var(--display);
   font-weight: 700;
