@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Nav, Footer } from '../components/Nav';
 import { Spark } from '../components/Icons';
 import { useReveal } from '../hooks/useReveal';
+import { scrollToId } from '../data';
 
 const SITE_URL = 'https://cheffyscrystals.com';
 
@@ -10,7 +12,7 @@ function SEOMeta() {
     const pageUrl = `${SITE_URL}/legal`;
     document.title = "Legal & BIR Registration — Cheffy's Crystals";
     const set = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
-    set('meta[name="description"]', 'content', "Cheffy's Crystals is a BIR-registered business in the Philippines. View our BIR Certificate of Registration seal and business details here.");
+    set('meta[name="description"]', 'content', "Cheffy's Crystals is a BIR-registered business in the Philippines. View our BIR Certificate of Registration seal, business details, and a short privacy note for quiz emails and the mailing list.");
     set('link[rel="canonical"]', 'href', pageUrl);
     set('meta[property="og:url"]', 'content', pageUrl);
     set('meta[property="og:title"]', 'content', "Legal & BIR Registration — Cheffy's Crystals");
@@ -41,6 +43,10 @@ function SEOMeta() {
 
 export default function Legal() {
   useReveal();
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) scrollToId(hash.replace('#', ''));
+  }, [hash]);
   return (
     <>
       <SEOMeta/>
@@ -79,6 +85,26 @@ export default function Legal() {
               <p style={{ marginTop: 20, fontSize: 13, color: 'var(--ink-muted)' }}>
                 Scan the QR code above to verify this registration directly with the BIR.
               </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="privacy" className="bg-aura-2 section" style={{ scrollMarginTop: 90 }}>
+          <div className="wrap" style={{ maxWidth: 720 }}>
+            <div className="reveal" style={{ background: '#fff', borderRadius: 'var(--r-lg)', boxShadow: 'var(--shadow-card)', padding: 'clamp(20px,4vw,40px)' }}>
+              <p className="eyebrow" style={{ color: 'var(--price)' }}>✦ Privacy</p>
+              <h2 className="display-m" style={{ marginTop: 10, color: 'var(--ink)' }}>Quiz emails and the mailing list</h2>
+              <div style={{ marginTop: 16, color: 'var(--ink-soft)', fontSize: 15.5, lineHeight: 1.7 }}>
+                <p style={{ margin: 0 }}>
+                  If you ask us to email your Find Your Crystal results, we use that address to send the summary you requested: your matches, why they were chosen, prices, Shopee links, and the CHEFWEB20 code when it is active.
+                </p>
+                <p style={{ margin: '12px 0 0' }}>
+                  By sending your results, you are also added to the Cheffy's Crystals mailing list. We use that list for shop news and offers. You can unsubscribe anytime from a mailing-list email, or by messaging us.
+                </p>
+                <p style={{ margin: '12px 0 0' }}>
+                  We do not sell your email address. Quiz answers stay on your device unless you choose to email the summary. Crystal meanings on this site are traditional associations, not medical advice.
+                </p>
+              </div>
             </div>
           </div>
         </section>

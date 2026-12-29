@@ -147,7 +147,7 @@ const llms = [
   '',
   '## Find your crystal',
   '',
-  `The quiz at ${SITE_URL}/quiz asks for an intention (calm, protection, abundance, clarity, grounding, confidence, or love), a preferred form, a budget in PHP, and where the stone will live. It recommends two or three in-stock crystals from the catalog above, with reasons, prices, and Shopee links.`,
+  `The quiz at ${SITE_URL}/quiz asks how the visitor has been feeling, what has been sitting with them (speaking up, protection, overthinking, heart, motivation, sleep, focus, or abundance), what small kindness they want this week, where the stone will live, and a budget in PHP. It recommends two or three in-stock crystals from the catalog above, with a personal summary, traditional associations, prices, and Shopee links.`,
   '',
   shipping,
   '',

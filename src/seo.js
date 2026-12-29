@@ -145,8 +145,8 @@ const ABOUT_DESCRIPTION = "Learn the story behind Cheffy's Crystals — an hones
 const BLOG_DESCRIPTION = "Honest, beginner-friendly crystal guides written for real Filipino homes. Learn how to use, cleanse, and choose healing crystals. Written by Cheffy.";
 const SERVICES_DESCRIPTION = "Book a 1:1 crystal consultation, rune & oracle reading, or corporate wellness keynote with Cheffy's Crystals. Featured speaker at Tarot Con 2025. Serving individuals and organizations across the Philippines.";
 const COMMUNITY_DESCRIPTION = "Join the Cheffy's Crystals Facebook community — a warm space for Filipino crystal lovers. Get first dibs on restocks, ask Cheffy anything, and join exclusive giveaways.";
-const LEGAL_DESCRIPTION = "Cheffy's Crystals is a BIR-registered business in the Philippines. View our BIR Certificate of Registration seal and business details here.";
-const QUIZ_DESCRIPTION = "Answer four quick questions and get 2–3 healing crystal matches from Cheffy's Crystals, with PHP prices, personalized reasons, and direct Shopee links.";
+const LEGAL_DESCRIPTION = "Cheffy's Crystals is a BIR-registered business in the Philippines. View our BIR Certificate of Registration seal, business details, and a short privacy note for quiz emails and the mailing list.";
+const QUIZ_DESCRIPTION = "Answer five personal questions about how you have been feeling and get 2–3 crystal matches from Cheffy's Crystals, with PHP prices, traditional meanings, and direct Shopee links.";
 
 const STATIC_PAGES = [
   makePage({

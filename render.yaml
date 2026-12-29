@@ -12,6 +12,21 @@ services:
       # Optional override. Production builds default to G-0GRF26KCY2 in src/analytics.js.
       - key: VITE_GA_MEASUREMENT_ID
         sync: false
+      # Quiz result email + mailing list. Leave empty until a provider is chosen.
+      # The results form stays hidden until both providers are set and rebuilt.
+      # Never put a private API secret in a VITE_ variable.
+      - key: VITE_QUIZ_EMAIL_PROVIDER
+        sync: false
+      - key: VITE_QUIZ_LIST_PROVIDER
+        sync: false
+      - key: VITE_QUIZ_EMAIL_ENDPOINT
+        sync: false
+      - key: VITE_QUIZ_LIST_ENDPOINT
+        sync: false
+      - key: VITE_QUIZ_EMAIL_PUBLIC_KEY
+        sync: false
+      - key: VITE_QUIZ_LIST_PUBLIC_KEY
+        sync: false
     routes:
       - type: rewrite
         source: /sitemap.xml
