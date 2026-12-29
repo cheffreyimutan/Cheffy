@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { platformFromUrl, placementFromLink, track, trackAiReferral } from '../analytics';
+import { platformFromUrl, placementFromLink, track, trackAiReferral, trackPageView } from '../analytics';
 
 const SCROLL_MARKS = [25, 50, 75, 90];
 
@@ -16,7 +16,7 @@ export default function SiteAnalytics() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    track('page_view', { page_path: pathname });
+    trackPageView(pathname);
   }, [pathname]);
 
   useEffect(() => {

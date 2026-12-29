@@ -80,6 +80,7 @@ export function Nav() {
             {navLinks}
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Link className="btn btn--gold btn--sm nav__quiz-btn" to="/quiz" aria-label="Find your crystal quiz">Quiz</Link>
             <a className="btn btn--neon btn--sm nav__shop-btn" href={withUtm(shopeeUrl, 'nav_shop_button_shopee')} target="_blank" rel="noopener" data-platform="shopee" data-placement="nav" style={{ textDecoration: 'none', gap: 6 }}><SocialGlyph.Shopee width="14" height="14"/> Shopee</a>
             <a className="btn btn--ghost btn--sm nav__shop-btn nav__shop-btn--secondary" href={withUtm(tiktokUrl, 'nav_shop_button_tiktok')} target="_blank" rel="noopener" data-platform="tiktok" data-placement="nav" style={{ textDecoration: 'none', gap: 6 }}><SocialGlyph.TikTok width="14" height="14"/> TikTok</a>
             <button
