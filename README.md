@@ -1,16 +1,62 @@
-# React + Vite
+# Cheffy's Crystals
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Static marketing site for [cheffyscrystals.com](https://cheffyscrystals.com), built with React 19 and Vite and hosted on Render.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # local Vite server
+npm run build    # discovery files, client bundle, SSR bundle, prerender
+npm run preview  # serve the production build
+npm test         # quiz email / Brevo form unit tests
+npm run lint
+```
 
-## React Compiler
+Render builds with `npm install && npm run fetch:shopify && npm run build`. Dashboard env vars are optional: production IDs and endpoints live in code and can still be overridden at build time.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Analytics
 
-## Expanding the ESLint configuration
+GA4 uses `G-0GRF26KCY2` in production unless `VITE_GA_MEASUREMENT_ID` is set. Local `vite` stays off so development traffic does not hit the production property. See `src/analytics.js`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Quiz result email
+
+The Find Your Crystal results screen can email the personal summary and add the address to the mailing list. The disclaimer and Privacy link stay on the form. Analytics events are `quiz_email_submit`, `quiz_email_success`, and `quiz_email_error`, with no email address or other PII.
+
+### Production default: Brevo hosted form
+
+`src/config/quizDelivery.js` defaults both sides to provider `brevo-form` and this public form action:
+
+`https://c15639ba.sibforms.com/serve/MUIFAHbVOtLdWq-t7peN1oLa-h7BDU0t-clNQw3BgxhG06qmJfI1wvl05eu7TgyLaSf0JJphaq-XD2BbdMW9UAxGhditTEsmqJ39YXn07Zam-q_DOXfKfvFbFLYs21IVw-pryLtP1ezPz5EAfDfbv3_S0sfb95o3SAnESXik4AZZ71Rl1EdfHkx_JP4U4mnDOBqc3mUb9tfam-8LxQ==`
+
+One browser POST (`application/x-www-form-urlencoded`, `mode: 'no-cors'`) sends:
+
+| Field | Value |
+| --- | --- |
+| `EMAIL` | The address from the form |
+| `QUIZ_SUMMARY` | Reflective results reading as plain text |
+| `QUIZ_CRYSTALS` | Recommended crystal names with prices, comma-separated |
+| `QUIZ_LINKS` | Shopee product URLs with UTM params, newline-separated |
+| `email_address_check` | Empty honeypot |
+| `locale` | `en` |
+
+Each field is capped at 1000 characters. `QUIZ_LINKS` keeps UTM params unless the joined URLs would exceed that cap, then UTM params are stripped. Brevo treats the list add as the trigger for the results-email automation, so this provider makes a single request.
+
+The hosted form response is opaque under `no-cors`. A resolved `fetch` is treated as success; a rejected `fetch` is treated as an error.
+
+### Env overrides
+
+Set these at build time only when you need to replace the defaults. Empty values keep the production Brevo form.
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_QUIZ_EMAIL_PROVIDER` | `brevo-form` (default), `http`, or `preview` |
+| `VITE_QUIZ_LIST_PROVIDER` | Same values. Ignored as a second request when either side is `brevo-form` |
+| `VITE_QUIZ_EMAIL_ENDPOINT` | Brevo form action, or the `http` email URL |
+| `VITE_QUIZ_LIST_ENDPOINT` | Brevo form action, or the `http` list URL |
+| `VITE_QUIZ_EMAIL_PUBLIC_KEY` | Optional public bearer token for the `http` email adapter |
+| `VITE_QUIZ_LIST_PUBLIC_KEY` | Optional public bearer token for the `http` list adapter |
+
+If you override one provider and leave the other empty, the empty side uses the same override. Set both to `http` to keep the JSON adapter: it still POSTs twice, once with `kind: "email"` and the quiz payload, then once with `kind: "list"`. `preview` never sends mail and only works on localhost.
+
+Never put a private API secret in a `VITE_` variable.

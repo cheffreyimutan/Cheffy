@@ -1,6 +1,13 @@
-import { quizDelivery, isQuizDeliveryConfigured } from './config/quizDelivery';
+import {
+  quizDelivery,
+  isQuizDeliveryConfigured,
+  usesCombinedBrevoForm,
+  brevoFormAction,
+} from './config/quizDelivery';
+import { buildBrevoFormFields, postBrevoForm } from './quizBrevoForm';
 
 export { isQuizDeliveryConfigured };
+export { buildBrevoFormFields, encodeBrevoFormBody, BREVO_FIELD_CAP } from './quizBrevoForm';
 
 function assertEmail(email) {
   const value = String(email || '').trim();
@@ -50,6 +57,11 @@ async function sendWithProvider(kind, email, payload) {
     return { ok: true };
   }
 
+  if (provider === 'brevo-form') {
+    await postBrevoForm(endpoint, buildBrevoFormFields(email, payload));
+    return { ok: true };
+  }
+
   const error = new Error('not_configured');
   error.code = 'not_configured';
   throw error;
@@ -62,6 +74,18 @@ export async function deliverQuizResults({ email, payload }) {
     throw error;
   }
   const cleanEmail = assertEmail(email);
+
+  // Brevo hosted form: list add + results email happen in one automation.
+  if (usesCombinedBrevoForm()) {
+    try {
+      await postBrevoForm(brevoFormAction(), buildBrevoFormFields(cleanEmail, payload));
+    } catch (err) {
+      if (!err.code) err.code = 'send_failed';
+      throw err;
+    }
+    return { ok: true };
+  }
+
   try {
     await sendWithProvider('email', cleanEmail, payload);
   } catch (err) {
