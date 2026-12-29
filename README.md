@@ -34,13 +34,13 @@ One browser POST (multipart `FormData`, `mode: 'no-cors'`) goes to the form acti
 | Field | Value |
 | --- | --- |
 | `EMAIL` | The address from the form |
-| `QUIZ_SUMMARY` | Reflective results reading as plain text |
+| `QUIZ_SUMMARY` | Headline plus one short reflection sentence, plain text |
 | `QUIZ_CRYSTALS` | Recommended crystal names with prices, comma-separated |
-| `QUIZ_LINKS` | Shopee product URLs with UTM params, newline-separated |
+| `QUIZ_LINKS` | Compact Shopee URLs (`https://shopee.ph/product/<shopid>/<itemid>`), space-separated |
 | `email_address_check` | Empty honeypot |
 | `locale` | `en` |
 
-Each field is capped at 1000 characters. `QUIZ_LINKS` keeps UTM params unless the joined URLs would exceed that cap, then UTM params are stripped. Brevo treats the list add as the trigger for the results-email automation, so this provider makes a single request.
+Brevo form inputs have `maxlength=200`, and the hosted form rejects longer or multi-line values. Every field is therefore plain text, single line, and at most 200 characters. `QUIZ_SUMMARY` trims at a word boundary with an ellipsis when needed. `QUIZ_LINKS` strips query params and keeps whole URLs that fit. Brevo treats the list add as the trigger for the results-email automation, so this provider makes a single request.
 
 Brevo's ajax endpoint returns JSON such as `{"success":true}`, but `no-cors` makes that response opaque. A resolved `fetch` is treated as success; a rejected `fetch` is treated as an error. A POST to the action URL without `isAjax=1` can return 200 without creating a contact.
 
