@@ -61,19 +61,27 @@ export function buildBrevoFormFields(email, payload = {}) {
 }
 
 export function encodeBrevoFormBody(fields) {
-  const body = new URLSearchParams();
+  const body = new FormData();
   for (const [key, value] of Object.entries(fields)) {
     body.set(key, value == null ? '' : String(value));
   }
   return body;
 }
 
+export function brevoAjaxActionUrl(url) {
+  const parsed = new URL(url);
+  parsed.searchParams.set('isAjax', '1');
+  return parsed.toString();
+}
+
 export async function postBrevoForm(url, fields, fetchImpl = fetch) {
+  // Brevo's sib-form script POSTs FormData to `${action}?isAjax=1`. A plain
+  // POST to the action URL can return 200 without creating a contact.
   // Hosted Brevo forms do not send CORS headers. no-cors makes the response
   // opaque, so a resolved fetch is treated as success and a network failure
   // as an error.
   try {
-    await fetchImpl(url, {
+    await fetchImpl(brevoAjaxActionUrl(url), {
       method: 'POST',
       mode: 'no-cors',
       body: encodeBrevoFormBody(fields),
