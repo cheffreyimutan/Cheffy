@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BREVO_FIELD_CAP,
+  brevoAjaxActionUrl,
   buildBrevoFormFields,
   encodeBrevoFormBody,
   postBrevoForm,
@@ -78,12 +79,36 @@ describe('buildBrevoFormFields', () => {
     assert.match(fields.QUIZ_LINKS, /https:\/\/shopee\.ph\/x+/);
   });
 
-  it('encodes an urlencoded body with the honeypot left empty', () => {
+  it('encodes a multipart FormData body with the honeypot left empty', () => {
     const body = encodeBrevoFormBody(buildBrevoFormFields('seeker@example.com', payload));
+    assert.equal(body instanceof FormData, true);
     assert.equal(body.get('EMAIL'), 'seeker@example.com');
     assert.equal(body.get('email_address_check'), '');
     assert.equal(body.get('locale'), 'en');
     assert.equal(body.get('QUIZ_CRYSTALS'), 'Amethyst Tumbled (₱80), Clear Quartz (₱50)');
+  });
+});
+
+describe('brevoAjaxActionUrl', () => {
+  it('appends isAjax=1 when the action URL has no query string', () => {
+    assert.equal(
+      brevoAjaxActionUrl('https://example.test/serve/form-id'),
+      'https://example.test/serve/form-id?isAjax=1',
+    );
+  });
+
+  it('adds isAjax=1 when the configured URL already has a query string', () => {
+    assert.equal(
+      brevoAjaxActionUrl('https://example.test/serve/form-id?foo=bar'),
+      'https://example.test/serve/form-id?foo=bar&isAjax=1',
+    );
+  });
+
+  it('does not duplicate isAjax when it is already present', () => {
+    assert.equal(
+      brevoAjaxActionUrl('https://example.test/serve/form-id?isAjax=1'),
+      'https://example.test/serve/form-id?isAjax=1',
+    );
   });
 });
 
@@ -98,11 +123,15 @@ describe('postBrevoForm', () => {
     const result = await postBrevoForm('https://example.test/form', fields, fetchImpl);
     assert.equal(result.ok, true);
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, 'https://example.test/form');
+    assert.equal(calls[0].url, 'https://example.test/form?isAjax=1');
     assert.equal(calls[0].options.method, 'POST');
     assert.equal(calls[0].options.mode, 'no-cors');
+    assert.equal(calls[0].options.body instanceof FormData, true);
     assert.equal(calls[0].options.body.get('EMAIL'), 'seeker@example.com');
-    assert.equal(calls[0].options.body.get('QUIZ_SUMMARY'), payload.summaryText);
+    assert.equal(
+      calls[0].options.body.get('QUIZ_SUMMARY'),
+      'We heard you.\n\nYour mind won\'t quiet down.\n\nAmethyst lined up most closely.',
+    );
     assert.equal(calls[0].options.body.get('email_address_check'), '');
     assert.equal(calls[0].options.body.get('locale'), 'en');
   });

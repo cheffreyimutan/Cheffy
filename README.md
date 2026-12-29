@@ -29,7 +29,7 @@ The Find Your Crystal results screen can email the personal summary and add the 
 
 `https://c15639ba.sibforms.com/serve/MUIFAHbVOtLdWq-t7peN1oLa-h7BDU0t-clNQw3BgxhG06qmJfI1wvl05eu7TgyLaSf0JJphaq-XD2BbdMW9UAxGhditTEsmqJ39YXn07Zam-q_DOXfKfvFbFLYs21IVw-pryLtP1ezPz5EAfDfbv3_S0sfb95o3SAnESXik4AZZ71Rl1EdfHkx_JP4U4mnDOBqc3mUb9tfam-8LxQ==`
 
-One browser POST (`application/x-www-form-urlencoded`, `mode: 'no-cors'`) sends:
+One browser POST (multipart `FormData`, `mode: 'no-cors'`) goes to the form action with `?isAjax=1`, matching Brevo's own sib-form script. If the configured action already has a query string, `isAjax=1` is added to it. The POST sends:
 
 | Field | Value |
 | --- | --- |
@@ -42,7 +42,7 @@ One browser POST (`application/x-www-form-urlencoded`, `mode: 'no-cors'`) sends:
 
 Each field is capped at 1000 characters. `QUIZ_LINKS` keeps UTM params unless the joined URLs would exceed that cap, then UTM params are stripped. Brevo treats the list add as the trigger for the results-email automation, so this provider makes a single request.
 
-The hosted form response is opaque under `no-cors`. A resolved `fetch` is treated as success; a rejected `fetch` is treated as an error.
+Brevo's ajax endpoint returns JSON such as `{"success":true}`, but `no-cors` makes that response opaque. A resolved `fetch` is treated as success; a rejected `fetch` is treated as an error. A POST to the action URL without `isAjax=1` can return 200 without creating a contact.
 
 ### Env overrides
 

@@ -7,7 +7,7 @@ import {
 import { buildBrevoFormFields, postBrevoForm } from './quizBrevoForm';
 
 export { isQuizDeliveryConfigured };
-export { buildBrevoFormFields, encodeBrevoFormBody, BREVO_FIELD_CAP } from './quizBrevoForm';
+export { buildBrevoFormFields, encodeBrevoFormBody, brevoAjaxActionUrl, BREVO_FIELD_CAP } from './quizBrevoForm';
 
 function assertEmail(email) {
   const value = String(email || '').trim();
